@@ -17,3 +17,4 @@
 __pycache__/
 Dados_externos/
 Manuscrito/
+!.zenodo.json

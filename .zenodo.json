@@ -1,0 +1,10 @@
+{
+  "title": "Analysis code for: Chikungunya outbreaks in Marechal Deodoro, Alagoas, Brazil (2015-2025)",
+  "description": "R and Python code for the analysis of chikungunya outbreaks in Marechal Deodoro, Alagoas, Brazil, from 2015 to 2025: data preparation, outbreak detection, RT-qPCR positivity (LACEN-AL/GAL), associations with ERA5-Land climate variables (distributed lag models) and with building infestation indices (LIRAa/LIA), figures and tables. No data are included.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {"name": "Nascimento, Jean Phellipe Marques do"}
+  ],
+  "keywords": ["chikungunya", "outbreak", "RT-qPCR", "climate", "ERA5-Land", "Aedes aegypti", "LIRAa", "Brazil"]
+}
