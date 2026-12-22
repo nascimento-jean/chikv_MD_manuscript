@@ -53,3 +53,7 @@ Restricted data were provided by the health services of Alagoas and Marechal Deo
 - One RT-qPCR cycle threshold (Ct) recorded as 2124 is corrected to 21.24 in `02_prepara_bases.R` (typing error confirmed by the authors).
 - `03` still computes Ct summaries, but the Ct analysis was dropped from the manuscript because Ct values are not available for all years.
 - Monte Carlo p values use `set.seed(2025)`.
+
+## License
+
+Code released under the MIT License (see `LICENSE`).
