@@ -1,5 +1,7 @@
 # Chikungunya outbreaks in Marechal Deodoro, Alagoas, Brazil (2015-2025)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25542723.svg)](https://doi.org/10.5281/zenodo.25542723)
+
 Analysis code for the manuscript on chikungunya outbreaks in Marechal Deodoro (Alagoas, Brazil), 2015-2025, prepared for the *Brazilian Journal of Microbiology*. The study combines notified cases (SINAN), RT-qPCR results from the Central Public Health Laboratory of Alagoas (LACEN-AL, GAL system), ERA5-Land climate reanalysis and building infestation indices (LIRAa/LIA).
 
 **No data are included in this repository.** Some inputs contain individual-level health records and cannot be shared (see *Data*).
@@ -53,6 +55,12 @@ Restricted data were provided by the health services of Alagoas and Marechal Deo
 - One RT-qPCR cycle threshold (Ct) recorded as 2124 is corrected to 21.24 in `02_prepara_bases.R` (typing error confirmed by the authors).
 - `03` still computes Ct summaries, but the Ct analysis was dropped from the manuscript because Ct values are not available for all years.
 - Monte Carlo p values use `set.seed(2025)`.
+
+## How to cite
+
+do Nascimento JPM, Andrade de Araújo M, Silva Júnior A (2026) Analysis code for: Chikungunya outbreaks in Marechal Deodoro, Alagoas, Brazil (2015-2025), version v1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25542724
+
+The DOI 10.5281/zenodo.25542723 always resolves to the latest version.
 
 ## License
 

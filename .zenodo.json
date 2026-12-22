@@ -4,7 +4,24 @@
   "upload_type": "software",
   "license": "MIT",
   "creators": [
-    {"name": "Nascimento, Jean Phellipe Marques do"}
+    {
+      "name": "do Nascimento, Jean Phellipe Marques"
+    },
+    {
+      "name": "Andrade de Araújo, Mykaella"
+    },
+    {
+      "name": "Silva Júnior, Abelardo"
+    }
   ],
-  "keywords": ["chikungunya", "outbreak", "RT-qPCR", "climate", "ERA5-Land", "Aedes aegypti", "LIRAa", "Brazil"]
+  "keywords": [
+    "chikungunya",
+    "outbreak",
+    "RT-qPCR",
+    "climate",
+    "ERA5-Land",
+    "Aedes aegypti",
+    "LIRAa",
+    "Brazil"
+  ]
 }
