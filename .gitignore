@@ -1,0 +1,19 @@
+# Never commit data or outputs
+*.rds
+*.RData
+*.rda
+*.csv
+*.xlsx
+*.xls
+*.zip
+*.nc
+*.json
+*.docx
+*.pdf
+*.png
+*.tiff
+.Rhistory
+.Rproj.user/
+__pycache__/
+Dados_externos/
+Manuscrito/

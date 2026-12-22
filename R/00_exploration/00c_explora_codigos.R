@@ -1,0 +1,21 @@
+# Codigos das variaveis categoricas (somente frequencias)
+setwd(Sys.getenv("CHIKV_ROOT", getwd()))  # project root (see README)
+suppressMessages({library(readxl); library(dplyr)})
+s <- read_excel("dados_marechal_SINAN_2020-2025.xlsx")
+for (v in c("NU_ANO","CLASSI_FIN","CRITERIO","ID_MN_RESI_chr","ID_MUNICIP_chr","HOSPITALIZ","EVOLUCAO","CS_SEXO","CLINC_CHIK","RESUL_PCR_","RES_CHIKS1","TP_SISTEMA"))
+  { cat("\n##", v, "\n"); print(head(sort(table(s[[v]], useNA = "a"), decreasing = TRUE), 12)) }
+cat("\nano x classi\n"); print(table(format(s$DT_SIN_PRI, "%Y"), s$CLASSI_FIN, useNA = "a"))
+cat("\nMD resid 2025 local vs DATASUS\n"); print(table(format(s$DT_SIN_PRI, "%Y"), s$ID_MN_RESI_chr == "270470"))
+g5 <- read_excel("dados_CHIKV_GAL_2025_AL.xlsx")
+for (v in c("Status Exame","Chikungunya","Tipo Idade","Sexo","Estado de Residência")) { cat("\n## GAL25", v, "\n"); print(table(g5[[v]], useNA = "a")) }
+cat("GAL25 MD:", sum(g5$`IBGE Município de Residência` == 270470, na.rm = TRUE), "\n")
+ct <- suppressWarnings(as.numeric(gsub(",", ".", g5$`Valor CT`))); print(summary(ct)); print(head(sort(table(g5$`Valor CT`[is.na(ct)]), decreasing=TRUE)))
+g <- readRDS("Dados_externos/GAL_2020_2024/gal_2020_2024_harmonizado.rds")
+for (v in c("Status Exame","Chikungunya","ano_coleta","Estado de Residência")) { cat("\n## GAL20-24", v, "\n"); print(table(g[[v]], useNA = "a")) }
+cat("GAL20-24 MD por ano:\n"); print(table(g$ano_coleta[g$`IBGE Município de Residência` == 270470], g$Chikungunya[g$`IBGE Município de Residência` == 270470], useNA="a"))
+print(summary(g$`Valor CT`)); print(class(g$`Data da Coleta`))
+gx <- read_excel("dados_CHIKV_GAL_2020-2024_AL.xlsx"); cat("GAL xlsx 2020-24 linhas:", nrow(gx), "\n"); print(table(format(gx$`Data da Coleta`, "%Y"), gx$Chikungunya, useNA="a"))
+l <- read_excel("dados LIRAa-LIA AL 2020-2026.xlsx", col_names = FALSE, .name_repair = "minimal")
+cat("\nLIRAa linhas com Marechal:\n"); print(as.data.frame(l[grepl("Marechal", l[[2]]), ]))
+cat("\nValores nao numericos no LIRAa:\n"); v <- unlist(l[8:nrow(l), 3:30]); print(table(v[is.na(suppressWarnings(as.numeric(v))) & !is.na(v)]))
+cat("\nRS:\n"); print(table(l[[1]][8:nrow(l)], useNA="a")); print(tail(as.data.frame(l[, 1:4]), 6))
